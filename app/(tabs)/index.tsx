@@ -1,7 +1,6 @@
 import Graph from "@/components/Graph";
 import { useAccelerometerData } from "@/hooks/useAcceleromterData";
 import { movingAverageFilter } from "@/services/filters";
-import { Accelerometer } from "expo-sensors";
 import React, { useEffect, useState } from "react";
 import { SafeAreaView, StyleSheet, Text } from "react-native";
 
@@ -38,7 +37,6 @@ export default function App() {
   return (
     <SafeAreaView style={styles.container}>
       <Text style={styles.title}>Live Accelerometer</Text>
-      {!Accelerometer.isAvailableAsync()}
       <Text>
         Total Acceleration:{" "}
         {rawAcceleration === null
