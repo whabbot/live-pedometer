@@ -9,14 +9,14 @@ export function AccelerometerGraph() {
 }
 
 export function DeviceMotionAcceleromterGraph() {
-  const acceleration = useDeviceMotionData(100);
+  const acceleration = useDeviceMotionData(200);
   return (
     <AccelerationGraph acceleration={acceleration?.acceleration ?? null} />
   );
 }
 
 export function DeviceMotionAcceleromterIncludingGravityGraph() {
-  const acceleration = useDeviceMotionData(100);
+  const acceleration = useDeviceMotionData(200);
   return (
     <AccelerationGraph
       acceleration={acceleration?.accelerationIncludingGravity ?? null}

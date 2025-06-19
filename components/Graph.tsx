@@ -37,10 +37,10 @@ export default function Graph({
         datasets: [
           ...datasets,
           {
-            data: [-Math.max(1, maxAbsValue)], // min
+            data: [-Math.max(9.81, maxAbsValue)], // min
           },
           {
-            data: [Math.max(1, maxAbsValue)], // max
+            data: [Math.max(9.81, maxAbsValue)], // max
           },
         ],
         legend: ["X", "Y", "Z"],
