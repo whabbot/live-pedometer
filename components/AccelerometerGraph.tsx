@@ -23,3 +23,27 @@ export function DeviceMotionAcceleromterIncludingGravityGraph() {
     />
   );
 }
+
+export function AccelerationInDirectionOfGravityGraph() {
+  const acceleration = useDeviceMotionData(200);
+  const netAcceleration = acceleration?.accelerationIncludingGravity ?? null;
+  const userAcceleration = acceleration?.acceleration ?? null;
+  const gravityAcceleration = {
+    x: netAcceleration?.x ?? 0 - (userAcceleration?.x ?? 0),
+    y: netAcceleration?.y ?? 0 - (userAcceleration?.y ?? 0),
+    z: netAcceleration?.z ?? 0 - (userAcceleration?.z ?? 0),
+  };
+
+  const accelerationInDirectionOfGravity = {
+    x: 0,
+    y: 0,
+    z: Math.sqrt(
+      gravityAcceleration.x * gravityAcceleration.x +
+        gravityAcceleration.y * gravityAcceleration.y +
+        gravityAcceleration.z * gravityAcceleration.z
+    ),
+    timestamp: netAcceleration?.timestamp ?? 0,
+  };
+
+  return <AccelerationGraph acceleration={accelerationInDirectionOfGravity} />;
+}

@@ -1,4 +1,5 @@
 import {
+  AccelerationInDirectionOfGravityGraph,
   DeviceMotionAcceleromterGraph,
   DeviceMotionAcceleromterIncludingGravityGraph,
 } from "@/components/AccelerometerGraph";
@@ -11,6 +12,7 @@ export default function App() {
       {/* <AccelerometerGraph /> */}
       <DeviceMotionAcceleromterGraph />
       <DeviceMotionAcceleromterIncludingGravityGraph />
+      <AccelerationInDirectionOfGravityGraph />
     </SafeAreaView>
   );
 }
