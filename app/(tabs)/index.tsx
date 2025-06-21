@@ -4,7 +4,13 @@ import {
   DeviceMotionAcceleromterIncludingGravityGraph,
 } from "@/components/AccelerometerGraph";
 import React from "react";
-import { SafeAreaView, ScrollView, StyleSheet } from "react-native";
+import {
+  Platform,
+  SafeAreaView,
+  ScrollView,
+  StatusBar,
+  StyleSheet,
+} from "react-native";
 
 export default function App() {
   return (
@@ -23,5 +29,6 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     backgroundColor: "#fff",
+    paddingTop: Platform.OS === "android" ? StatusBar.currentHeight : 0,
   },
 });
