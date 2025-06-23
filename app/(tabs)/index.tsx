@@ -16,8 +16,8 @@ export default function App() {
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView>
-        <DeviceMotionAcceleromterGraph />
         <DeviceMotionAcceleromterIncludingGravityGraph />
+        <DeviceMotionAcceleromterGraph />
         <AccelerationInDirectionOfGravityGraph />
       </ScrollView>
     </SafeAreaView>

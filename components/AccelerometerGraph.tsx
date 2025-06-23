@@ -24,7 +24,7 @@ export function DeviceMotionAcceleromterGraph() {
   );
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Device acceleration</Text>
+      <Text style={styles.title}>Acceleration minus gravity</Text>
       <Graph data={data} />
     </View>
   );
@@ -49,34 +49,35 @@ export function AccelerationInDirectionOfGravityGraph() {
   const netAcceleration = acceleration?.accelerationIncludingGravity ?? null;
   const userAcceleration = acceleration?.acceleration ?? null;
 
-  const accelerationInDirectionOfGravity = React.useMemo(() => {
+  const userAccelerationInDirectionOfGravity = React.useMemo(() => {
+    if (!netAcceleration || !userAcceleration)
+      return { x: 0, y: 0, z: 0, timestamp: 0 };
     const gravityAcceleration = {
-      x: netAcceleration?.x ?? 0 - (userAcceleration?.x ?? 0),
-      y: netAcceleration?.y ?? 0 - (userAcceleration?.y ?? 0),
-      z: netAcceleration?.z ?? 0 - (userAcceleration?.z ?? 0),
+      x: netAcceleration.x - userAcceleration.x,
+      y: netAcceleration.y - userAcceleration.y,
+      z: netAcceleration.z - userAcceleration.z,
+      timestamp: netAcceleration.timestamp,
     };
+
+    // Note: should be 9.81, but can be off due to sensor imperfections.
+    const gravitySize = Math.sqrt(
+      gravityAcceleration.x * gravityAcceleration.x +
+        gravityAcceleration.y * gravityAcceleration.y +
+        gravityAcceleration.z * gravityAcceleration.z
+    );
     return {
       x: 0,
       y: 0,
-      z: Math.sqrt(
-        gravityAcceleration.x * gravityAcceleration.x +
-          gravityAcceleration.y * gravityAcceleration.y +
-          gravityAcceleration.z * gravityAcceleration.z
-      ),
-      timestamp: netAcceleration?.timestamp ?? 0,
+      z:
+        (userAcceleration.x * gravityAcceleration.x) / gravitySize +
+        (userAcceleration.y * gravityAcceleration.y) / gravitySize +
+        (userAcceleration.z * gravityAcceleration.z) / gravitySize,
+      timestamp: netAcceleration.timestamp,
     };
-  }, [
-    netAcceleration?.timestamp,
-    netAcceleration?.x,
-    netAcceleration?.y,
-    netAcceleration?.z,
-    userAcceleration?.x,
-    userAcceleration?.y,
-    userAcceleration?.z,
-  ]);
+  }, [netAcceleration, userAcceleration]);
 
   const { buffer: data } = useBufferedData(
-    accelerationInDirectionOfGravity,
+    userAccelerationInDirectionOfGravity,
     50
   );
 
