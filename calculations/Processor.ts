@@ -33,6 +33,10 @@ export class Processor {
     this._filteredData = Filter.high1Hz(this._filteredData);
   }
 
+  public get dot_product_data(): number[] {
+    return this._dotProductData;
+  }
+
   public get filtered_data(): number[] {
     return this._filteredData;
   }
