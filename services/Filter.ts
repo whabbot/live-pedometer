@@ -47,6 +47,40 @@ class Filter {
 
     return filteredData;
   }
+
+  static nextLow5HzValue(rawData: number[], filteredData: number[]): number {
+    return this.nextFilteredValue(
+      rawData,
+      filteredData,
+      this.COEFFICIENTS_LOW_5_HZ
+    );
+  }
+
+  static nextHigh1HzValue(rawData: number[], filteredData: number[]): number {
+    return this.nextFilteredValue(
+      rawData,
+      filteredData,
+      this.COEFFICIENTS_HIGH_1_HZ
+    );
+  }
+
+  private static nextFilteredValue(
+    rawData: number[],
+    filteredData: number[],
+    coefficients: Coefficients
+  ): number {
+    if (rawData.length < 3 || filteredData.length < 2) {
+      return 0;
+    }
+    return (
+      coefficients.alpha[0] *
+      (rawData.at(-1)! * coefficients.beta[0] +
+        rawData.at(-2)! * coefficients.beta[1] +
+        rawData.at(-3)! * coefficients.beta[2] -
+        filteredData.at(-1)! * coefficients.alpha[1] -
+        filteredData.at(-2)! * coefficients.alpha[2])
+    );
+  }
 }
 
 export default Filter;

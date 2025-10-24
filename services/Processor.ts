@@ -1,7 +1,8 @@
+import { DeviceMotion } from "expo-sensors";
 import Filter from "./Filter";
 
 type Vector3D = [number, number, number];
-type DataPoint = [Vector3D, Vector3D];
+export type DataPoint = [Vector3D, Vector3D];
 
 export class Processor {
   private data: DataPoint[];
@@ -20,9 +21,9 @@ export class Processor {
   }
 
   private dotProduct(): void {
-    this._dotProductData = this.data.map(
-      ([a, b]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
-    );
+    this._dotProductData = this.data.map(([a, b]) => {
+      return (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) / DeviceMotion.Gravity;
+    });
   }
 
   private filter(): void {

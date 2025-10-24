@@ -12,11 +12,40 @@ type BufferState = {
   z: number[];
 };
 
+export function useBuffer<T>(bufferSize: number = 50) {
+  const [buffer, setBuffer] = useState<T[]>([]);
+
+  const addToBuffer = useCallback(
+    (point: T) => {
+      setBuffer((prev) => [...prev.slice(-bufferSize + 1), point]);
+    },
+    [bufferSize]
+  );
+
+  const clear = useCallback(() => {
+    setBuffer([]);
+  }, []);
+
+  return { buffer, addToBuffer, clear };
+}
+
+export function useBufferedData<T>(source: T, bufferSize: number = 50) {
+  const { buffer, addToBuffer, clear } = useBuffer<T>(bufferSize);
+
+  useEffect(() => {
+    if (source) {
+      addToBuffer(source);
+    }
+  }, [source, addToBuffer]);
+
+  return { buffer, clear };
+}
+
 export function useMotionBuffer(bufferSize: number = 50) {
   const [buffer, setBuffer] = useState<BufferState>({
-    x: [],
-    y: [],
-    z: [],
+    x: [0, 0],
+    y: [0, 0],
+    z: [0, 0],
   });
 
   const addPoint = useCallback(
@@ -31,13 +60,13 @@ export function useMotionBuffer(bufferSize: number = 50) {
   );
 
   const clear = useCallback(() => {
-    setBuffer({ x: [], y: [], z: [] });
+    setBuffer({ x: [0, 0], y: [0, 0], z: [0, 0] });
   }, []);
 
   return { buffer, addPoint, clear };
 }
 
-export function useBufferedData(
+export function useBufferedMotionData(
   source: Point3D | null | undefined,
   bufferSize: number = 50
 ) {

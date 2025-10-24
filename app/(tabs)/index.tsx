@@ -1,8 +1,4 @@
-import {
-  AccelerationInDirectionOfGravityGraph,
-  DeviceMotionAcceleromterGraph,
-  DeviceMotionAcceleromterIncludingGravityGraph,
-} from "@/components/AccelerometerGraph";
+import { FilteredAccelerationInDirectionOfGravityGraph } from "@/components/AccelerometerGraph";
 import React from "react";
 import {
   Platform,
@@ -16,9 +12,10 @@ export default function App() {
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView>
-        <DeviceMotionAcceleromterIncludingGravityGraph />
-        <DeviceMotionAcceleromterGraph />
-        <AccelerationInDirectionOfGravityGraph />
+        {/* <DeviceMotionAcceleromterIncludingGravityGraph />
+        <DeviceMotionAcceleromterGraph /> */}
+        {/* <AccelerationInDirectionOfGravityGraph /> */}
+        <FilteredAccelerationInDirectionOfGravityGraph />
       </ScrollView>
     </SafeAreaView>
   );

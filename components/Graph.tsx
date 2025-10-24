@@ -37,7 +37,7 @@ export default function Graph({
       <CartesianChart
         data={dataPoints}
         xKey="time"
-        yKeys={["x", "y", "z"]}
+        yKeys={Object.keys(data) as (keyof typeof data)[]}
         domain={{
           y: [-maxAbsValue, maxAbsValue],
         }}
